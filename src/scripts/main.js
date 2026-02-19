@@ -1,27 +1,31 @@
 'use strict';
 
-const table = document.querySelector('table');
+function duplicateSecondColumn() {
+  const table = document.querySelector('table');
 
-if (!table) {
+  if (!table) {
+    return;
+  }
+
+  const rows = table.querySelectorAll('tr');
+
+  rows.forEach((row) => {
+    const cells = row.children;
+
+    if (!cells || cells.length < 2) {
+      return;
+    }
+
+    const secondCell = cells[1];
+    const lastCell = cells[cells.length - 1];
+
+    if (!secondCell || !lastCell) {
+      return;
+    }
+
+    const clonedCell = secondCell.cloneNode(true);
+
+    row.insertBefore(clonedCell, lastCell);
+  });
 }
-
-const rows = table.querySelectorAll('tr');
-
-rows.forEach((row) => {
-  const cells = row.children;
-
-  if (!cells || cells.length < 2) {
-    return;
-  }
-
-  const secondCell = cells[1];
-  const lastCell = cells[cells.length - 1];
-
-  if (!secondCell || !lastCell) {
-    return;
-  }
-
-  const clonedCell = secondCell.cloneNode(true);
-
-  row.insertBefore(clonedCell, lastCell);
-});
+duplicateSecondColumn();
